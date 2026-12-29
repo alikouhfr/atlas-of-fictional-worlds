@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas of Fictional Worlds · A Song of Ice and Fire · Art direction plate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IM+Fell+English:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lime: #E6E1D6;
+    --surface: #EFEBE1;
+    --leaf: #F5F2EA;
+    --ink: #1B2228;
+    --muted: #566066;
+    --rule: #B6AFA0;
+    --rule-strong: #7D878C;
+    --navy: #24333D;
+    --cold: #68747A;
+    --bronze: #8B6B3F;
+    --moss: #3B4A3C;
+    --signal: #8C2F28;
+    --ui: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --display: "Cinzel Decorative", Georgia, serif;
+    --chronicle: "IM Fell English", Georgia, serif;
+    --nav: "Cinzel", Georgia, serif;
+    --prophecy: "Uncial Antiqua", serif;
+    --body: "Cormorant Garamond", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--lime);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 19.5px;
+    line-height: 1.56;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; }
+  ::selection { background: #C9D2D3; }
+
+  .atlas-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 13px clamp(18px, 3.2vw, 46px);
+    border-bottom: 1px solid var(--navy);
+    font-family: var(--nav); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); font-family: var(--ui); font-weight: 600; white-space: nowrap; }
+  .brand svg { width: 20px; height: 20px; }
+  .brand span { font-weight: 400; color: var(--muted); }
+  .volumes { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+  .volumes li { white-space: nowrap; }
+  .volumes .active { color: var(--ink); padding-bottom: 5px; border-bottom: 1px solid var(--ink); }
+  .bar-folio { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; white-space: nowrap; }
+
+  .page { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 clamp(18px, 3.4vw, 48px); }
+
+  /* Frontispiece: broadsheet title + dated schedule */
+  .frontispiece {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+    gap: clamp(30px, 4vw, 64px);
+    align-items: start;
+    padding: clamp(42px, 5.4vw, 82px) 0 clamp(30px, 3.4vw, 44px);
+  }
+  .eyebrow {
+    margin: 0 0 20px;
+    font-family: var(--nav); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+  }
+  h1 {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1.04;
+    letter-spacing: 0.005em;
+  }
+  h1 .line { display: block; }
+  .deck {
+    margin: 30px 0 0; max-width: 35em;
+    font-family: var(--chronicle);
+    font-style: italic;
+    font-size: clamp(20px, 1.6vw, 23px);
+    line-height: 1.42;
+    color: var(--muted);
+  }
+  .schedule { border-top: 1px solid var(--ink); }
+  .schedule .rail-label {
+    margin: 0; padding: 10px 0 8px;
+    font-family: var(--nav); font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
+  }
+  .schedule ol { margin: 0; padding: 0; list-style: none; }
+  .schedule li {
+    display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px;
+    padding: 10px 0; border-top: 1px solid var(--rule);
+    font-family: var(--chronicle); font-size: 15px; line-height: 1.42;
+  }
+  .schedule time { font-family: var(--mono); font-size: 11px; letter-spacing: 0.02em; color: var(--navy); padding-top: 2px; }
+  .schedule .note { color: var(--muted); }
+
+  .catalogue-line {
+    display: flex; justify-content: space-between; gap: 24px;
+    padding: 11px 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule);
+    font-family: var(--nav); font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted);
+  }
+  .catalogue-line b { font-weight: 500; color: var(--ink); }
+  .catalogue-line .folio { font-family: var(--mono); letter-spacing: 0.05em; white-space: nowrap; }
+
+  /* Essay in broadsheet columns */
+  .opening {
+    display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: clamp(28px, 4vw, 58px);
+    padding: clamp(36px, 4.2vw, 58px) 0 clamp(46px, 5vw, 78px);
+  }
+  .essay-head { grid-column: 1 / -1; display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); margin-bottom: 6px; }
+  .essay-head h2 {
+    margin: 0; font-family: var(--chronicle); font-weight: 400;
+    font-size: clamp(32px, 3.2vw, 44px); line-height: 1.08;
+  }
+  .essay-head span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; }
+  .essay-body { column-count: 2; column-gap: 40px; column-rule: 1px solid var(--rule); }
+  .essay-body p { margin: 0 0 1em; break-inside: avoid-column; font-family: var(--body); font-size: 19.5px; line-height: 1.54; }
+  .essay-body .lede::first-letter {
+    float: left; padding: 0.1em 0.1em 0 0;
+    font-family: var(--chronicle); font-size: 4.1em; line-height: 0.8; color: var(--navy);
+  }
+  .essay-body .lede::first-line { font-variant-caps: all-small-caps; letter-spacing: 0.04em; }
+  .record-note {
+    align-self: start;
+    padding: 16px 18px 18px;
+    background: var(--surface);
+    border-top: 2px solid var(--signal);
+    font-family: var(--chronicle); font-size: 15px; line-height: 1.48; color: var(--muted);
+  }
+  .record-note b {
+    display: block; margin-bottom: 8px;
+    font-family: var(--nav); font-weight: 500; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink);
+  }
+  .record-note p { margin: 0; }
+
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 24px;
+    margin: 0 0 24px; padding-top: 12px; border-top: 1px solid var(--ink);
+  }
+  .section-head h2 { margin: 0; font-family: var(--nav); font-weight: 500; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .section-head span { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--muted); }
+
+  /* Record + tall map */
+  .record-grid { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.72fr); gap: clamp(30px, 4vw, 58px); align-items: start; }
+  .record .kicker { margin: 0 0 10px; font-family: var(--nav); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .record h3 { margin: 0 0 2px; font-family: var(--nav); font-weight: 500; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.1; letter-spacing: 0.025em; }
+  .record .epithet { margin: 0 0 22px; font-family: var(--chronicle); font-style: italic; font-size: 19px; color: var(--muted); }
+  .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0 0 24px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .facts div { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
+  .facts div:nth-last-child(-n + 2) { border-bottom: 0; }
+  .facts dt { font-family: var(--chronicle); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .facts dd { margin: 2px 0 0; font-family: var(--body); font-size: 16.5px; line-height: 1.38; }
+  .record .bio p { margin: 0 0 0.92em; font-family: var(--body); font-size: 19.5px; line-height: 1.54; }
+  .ledger { margin-top: 24px; }
+  .ledger .rail-label { margin: 0 0 4px; font-family: var(--nav); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .ledger ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+  .ledger li {
+    display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px;
+    padding: 9px 0; border-bottom: 1px solid var(--rule);
+    font-family: var(--body); font-size: 16px; line-height: 1.4;
+  }
+  .ledger .kind { font-family: var(--mono); font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--bronze); }
+  .ledger b { font-family: var(--nav); font-weight: 500; font-size: 14px; letter-spacing: 0.04em; }
+  .ledger em { display: block; margin-top: 2px; font-family: var(--chronicle); font-style: italic; font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+
+  .map-plate { margin: 0; background: var(--leaf); border: 1px solid var(--rule-strong); padding: 10px; }
+  .map-scroll { overflow-x: auto; }
+  .map-plate svg { display: block; width: 100%; min-width: 380px; height: auto; }
+  .map-plate figcaption { padding: 10px 2px 2px; font-family: var(--nav); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+  .map-plate figcaption em { display: block; margin-top: 4px; font-family: var(--chronicle); font-size: 14px; font-style: italic; letter-spacing: 0; text-transform: none; color: var(--muted); }
+
+  /* Prophecy strip */
+  .prophecy { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 32px; align-items: baseline; margin: 0 0 clamp(40px, 4.4vw, 64px); padding: 16px 0 18px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule); }
+  .prophecy .prophecy-label { grid-row: 1; margin: 0; font-family: var(--nav); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .prophecy .prophecy-text { grid-column: 2; margin: 0; font-family: var(--prophecy); font-size: clamp(23px, 2.3vw, 32px); line-height: 1.3; color: var(--navy); }
+  .prophecy .prophecy-note { grid-column: 2; margin: 0; font-family: var(--chronicle); font-style: italic; font-size: 16px; color: var(--muted); }
+
+  /* Claimants ledger table */
+  .ledger-table { margin-top: clamp(46px, 5vw, 76px); }
+  .ledger-table table { width: 100%; border-collapse: collapse; }
+  .ledger-table th, .ledger-table td { text-align: left; vertical-align: top; padding: 11px 16px 11px 0; border-bottom: 1px solid var(--rule); }
+  .ledger-table thead th { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); font-family: var(--nav); font-size: 9.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .ledger-table tbody tr:first-child td { border-top: 1px solid var(--ink); }
+  .ledger-table .num { width: 42px; font-family: var(--mono); font-size: 11px; color: var(--rule-strong); }
+  .ledger-table .name { font-family: var(--nav); font-weight: 500; font-size: 17px; line-height: 1.25; letter-spacing: 0.02em; width: 26%; }
+  .ledger-table .seat { width: 24%; font-family: var(--body); font-size: 16.5px; line-height: 1.4; }
+  .ledger-table .claim { font-family: var(--body); font-size: 16.5px; line-height: 1.45; color: var(--muted); }
+  .ledger-table caption { text-align: left; padding: 0 0 10px; font-family: var(--chronicle); font-style: italic; font-size: 15px; color: var(--muted); }
+
+  /* Disputed record */
+  .disputed {
+    margin-top: clamp(46px, 5vw, 76px);
+    padding: clamp(22px, 2.6vw, 34px);
+    background: var(--surface);
+    border-left: 3px solid var(--signal);
+  }
+  .disputed .kicker { margin: 0 0 8px; font-family: var(--nav); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--signal); }
+  .disputed h2 { margin: 0 0 20px; font-family: var(--chronicle); font-weight: 400; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.12; }
+  .witnesses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+  .witnesses article { border-top: 1px solid var(--ink); padding-top: 10px; }
+  .witnesses h3 { margin: 0 0 4px; font-family: var(--nav); font-weight: 500; font-size: 17px; line-height: 1.25; letter-spacing: 0.02em; }
+  .witnesses .role { display: block; margin-bottom: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .witnesses p { margin: 0; font-family: var(--body); font-size: 16.5px; line-height: 1.46; color: var(--muted); }
+  .disputed .verdict { margin: 22px 0 0; padding-top: 12px; border-top: 1px solid var(--rule); font-family: var(--chronicle); font-size: 16.5px; line-height: 1.46; color: var(--ink); }
+
+  .colophon {
+    display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 28px;
+    margin-top: clamp(50px, 5.4vw, 84px); padding: 20px 0 54px; border-top: 1px solid var(--ink);
+    font-family: var(--chronicle); font-size: 14.5px; line-height: 1.46; color: var(--muted);
+  }
+  .colophon b { display: block; margin-bottom: 6px; font-family: var(--nav); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; font-size: 10px; color: var(--ink); }
+
+  @media (max-width: 1000px) {
+    .opening { grid-template-columns: minmax(0, 1fr); }
+    .record-grid { grid-template-columns: minmax(0, 1fr); }
+    .map-plate { max-width: 520px; }
+  }
+  @media (max-width: 760px) {
+    .frontispiece { grid-template-columns: 1fr; }
+    .volumes, .bar-folio { display: none; }
+    .catalogue-line { flex-direction: column; gap: 6px; }
+    .essay-body { column-count: 1; }
+    .witnesses { grid-template-columns: 1fr; }
+    .ledger li { grid-template-columns: 1fr; gap: 2px; }
+    .ledger-table .num { display: none; }
+    .ledger-table thead th:first-child { display: none; }
+    .colophon { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="atlas-bar" aria-label="Atlas of Fictional Worlds">
+  <span class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M2.8 12h18.4M5.4 6.6h13.2M5.4 17.4h13.2"/>
+    </svg>
+    Atlas <span>of Fictional Worlds</span>
+  </span>
+  <nav aria-label="Volumes">
+    <ul class="volumes">
+      <li>I · The Lord of the Rings</li>
+      <li class="active">II · A Song of Ice and Fire</li>
+      <li>III · Harry Potter</li>
+      <li>IV · Shadow and Bone</li>
+    </ul>
+  </nav>
+  <span class="bar-folio">VOL. II · FOL. 1</span>
+</header>
+
+<main class="page">
+  <section class="frontispiece">
+    <div>
+      <p class="eyebrow">Westeros &amp; the Free Cities · Dynastic history · Contested record</p>
+      <h1><span class="line">A Song of</span><span class="line">Ice and Fire</span></h1>
+      <p class="deck">A political and dynastic atlas of Westeros and the lands across the Narrow Sea, assembled from chronicles that rarely agree with one another.</p>
+    </div>
+    <aside class="schedule" aria-label="Chronology at a glance">
+      <p class="rail-label">The Record · selected dates</p>
+      <ol>
+        <li><time>1 AC</time><span>Aegon I is crowned at Oldtown. The Targaryen calendar begins.</span></li>
+        <li><time>129–131 AC</time><span>The Dance of the Dragons divides the realm and consumes its dragons.</span></li>
+        <li><time>282–283 AC</time><span>Robert's Rebellion ends the Targaryen dynasty in Westeros.</span></li>
+        <li><time>298 AC</time><span>Robert I dies. The War of the Five Kings begins.</span></li>
+      </ol>
+      <p class="note" style="margin: 4px 0 0; padding-top: 10px; border-top: 1px solid var(--rule); font-family: var(--ui); font-size: 11px;">Dates after the Conquest are given in the maesters' reckoning, AC.</p>
+    </aside>
+  </section>
+
+  <div class="catalogue-line">
+    <span><b>Primary works</b> · A Song of Ice and Fire (1996– ) · A Knight of the Seven Kingdoms (2015) · Fire &amp; Blood (2018) · The World of Ice &amp; Fire (2014)</span>
+    <span class="folio">VOL. II · WESTEROS · ESSOS</span>
+  </div>
+
+  <section class="opening" aria-labelledby="essay-title">
+    <div class="essay-head">
+      <h2 id="essay-title">A history kept by the victors and their rivals</h2>
+      <span>CHRONICLE · 2 COLUMNS</span>
+    </div>
+    <div class="essay-body">
+      <p class="lede">The chronicles of Westeros do not agree with one another. The maesters write from the Citadel with a bias toward order, the septons write from the court with a bias toward the king, and every man who loses a war eventually writes a memoir. Martin makes the disagreement part of the history rather than a flaw in it. There is no clean account of Robert's Rebellion or the Dance of the Dragons, only a set of claims with casualties.</p>
+      <p>Geography sharpens the problem. The North is vast, cold and thinly held, and its houses remember their own grudges before they remember the south. The Riverlands sit in the middle and are burned for it. The Vale defends itself with mountains, the Iron Islands with water and a long grievance, Dorne with distance and a wary independence. A political map of Westeros is therefore a map of the ways a kingdom can fail to be one kingdom.</p>
+      <p>The Free Cities have their own arithmetic: Braavos was founded by escaped slaves and keeps its bank's ledger as its most sacred text, while Volantis still calls itself the First Daughter of Valyria and sells the memory of an empire it no longer owns. The narrow sea is not a boundary between two worlds. It is a road that every war eventually uses.</p>
+      <p>This atlas keeps the argument visible. Dates run in regnal years. Sources are set against one another instead of blended. Where the books give no settled answer, the record says so plainly, and the disagreement is marked in red ink.</p>
+    </div>
+    <aside class="record-note">
+      <b>On the record</b>
+      <p>Where the chronicles split, Atlas prints both versions and names the witness. Interpretation is labelled. Claim is separated from fact. Dates given as ranges mean the books themselves disagree or leave the year open.</p>
+      <p style="margin-top: 10px;">House devices in this volume are original woodcut-style geometric marks drawn by the atlas, not reproductions of published or televised heraldry.</p>
+    </aside>
+  </section>
+
+  <aside class="prophecy" aria-label="Prophecy">
+    <p class="prophecy-label">Prophecy · from the annals</p>
+    <p class="prophecy-text">The prince that was promised</p>
+    <p class="prophecy-note">A phrase the chronicles repeat and never settle. Every claimant reads it his own way.</p>
+  </aside>
+
+  <section aria-labelledby="record-title">
+    <div class="section-head">
+      <h2 id="record-title">Record · House Stark of Winterfell</h2>
+      <span>RECORD 01 · MAP PLATE II</span>
+    </div>
+    <div class="record-grid">
+      <article class="record">
+        <p class="kicker">Lord of Winterfell · Warden of the North · Hand of the King</p>
+        <h3>Eddard Stark</h3>
+        <p class="epithet">263 AC – 298 AC</p>
+        <dl class="facts">
+          <div><dt>Born</dt><dd>263 AC</dd></div>
+          <div><dt>Died</dt><dd>298 AC, King's Landing</dd></div>
+          <div><dt>Seat</dt><dd>Winterfell, the North</dd></div>
+          <div><dt>House</dt><dd>Stark of Winterfell</dd></div>
+        </dl>
+        <div class="bio">
+          <p>Eddard Stark was the second son of Rickard Stark. After his elder brother Brandon was killed by King Aerys II, Eddard became heir to Winterfell, fought beside Robert Baratheon in the rebellion that followed, and married Catelyn Tully to hold the river alliance together. He returned north to a large, cold household and a reputation for keeping his word.</p>
+          <p>In 298 AC Robert summoned him to King's Landing as Hand. Eddard's inquiry into the death of Jon Arryn led him to doubt the parentage of the queen's children. His execution on the steps of the Great Sept became the spark of the war that followed.</p>
+        </div>
+        <div class="ledger">
+          <p class="rail-label">Relations</p>
+          <ul>
+            <li><span class="kind">Friend · King</span><span><b>Robert Baratheon</b><em>Won a throne together; asked Eddard to govern with him.</em></span></li>
+            <li><span class="kind">Wife · Ally</span><span><b>Catelyn Tully</b><em>Married to bind the Riverlands to the North.</em></span></li>
+            <li><span class="kind">Household</span><span><b>Jon Snow</b><em>Raised at Winterfell as Eddard's bastard son; his mother is unnamed in the record.</em></span></li>
+            <li><span class="kind">Adversary</span><span><b>Cersei Lannister</b><em>Accused of passing off her children as Robert's; she paid him back in kind.</em></span></li>
+          </ul>
+        </div>
+      </article>
+
+      <figure class="map-plate">
+        <div class="map-scroll">
+          <svg viewBox="0 0 460 640" role="img" aria-label="Map plate of Westeros from the Wall to the Riverlands">
+            <defs>
+              <pattern id="wHatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="9" stroke="#9A9488" stroke-width="0.9"/>
+              </pattern>
+              <pattern id="wMarsh" width="12" height="10" patternUnits="userSpaceOnUse">
+                <path d="M1 8 h5 M7 4 h4" stroke="#5B6B62" stroke-width="1"/>
+              </pattern>
+              <clipPath id="wClip"><rect x="14" y="14" width="432" height="612"/></clipPath>
+            </defs>
+            <rect x="0" y="0" width="460" height="640" fill="#C9D2D2"/>
+            <g clip-path="url(#wClip)">
+              <!-- land -->
+              <path d="M160 10 C 150 44 164 72 152 102 C 138 142 148 172 134 212 C 122 252 124 300 136 330 C 128 380 138 430 152 470 C 160 520 150 570 170 610 L 220 632 L 300 632 C 306 598 296 560 304 520 C 314 470 290 440 300 400 C 312 360 286 330 296 290 C 304 250 290 210 298 170 C 310 130 292 110 302 80 C 308 50 296 30 300 10 Z"
+                    fill="#E8E3D6" stroke="#C0BAAB" stroke-width="7"/>
+              <path d="M160 10 C 150 44 164 72 152 102 C 138 142 148 172 134 212 C 122 252 124 300 136 330 C 128 380 138 430 152 470 C 160 520 150 570 170 610 L 220 632 L 300 632 C 306 598 296 560 304 520 C 314 470 290 440 300 400 C 312 360 286 330 296 290 C 304 250 290 210 298 170 C 310 130 292 110 302 80 C 308 50 296 30 300 10 Z"
+                    fill="none" stroke="#2E3A40" stroke-width="1.4"/>
+
+              <!-- regional washes -->
+              <path d="M160 348 L290 356 L300 414 L154 424 Z" fill="url(#wHatch)" opacity="0.55"/>
+              <path d="M262 452 L294 442 L300 500 L260 508 Z" fill="url(#wHatch)" opacity="0.65"/>
+              <path d="M164 300 L288 306 L290 338 L156 344 Z" fill="url(#wMarsh)" opacity="0.85"/>
+
+              <!-- wall -->
+              <path d="M154 66 L298 62" stroke="#1B2228" stroke-width="2"/>
+              <path d="M154 70 L298 66" stroke="#1B2228" stroke-width="1"/>
+              <path d="M158 60 v12 M170 60 v12 M182 59 v12 M194 59 v12 M206 59 v12 M218 58 v12 M230 58 v12 M242 58 v12 M254 57 v12 M266 57 v12 M278 57 v12 M290 56 v12" stroke="#1B2228" stroke-width="0.8"/>
+
+              <!-- rivers -->
+              <g fill="none" stroke="#4E6C74" stroke-width="1.6" stroke-linecap="round">
+                <path d="M214 178 C 232 196 264 214 288 228"/>
+                <path d="M218 356 C 224 374 232 388 244 400"/>
+                <path d="M254 352 C 248 376 246 390 244 400"/>
+                <path d="M170 460 C 190 444 214 430 240 402 C 260 414 284 422 302 430"/>
+                <path d="M292 286 C 308 292 320 300 330 312" opacity="0.8"/>
+              </g>
+
+              <!-- mountains -->
+              <g fill="none" stroke="#3B4348" stroke-width="1.3" stroke-linejoin="round">
+                <path d="M268 438 l8 -13 l8 13 M282 452 l8 -13 l8 13 M292 468 l8 -13 l8 13 M262 470 l8 -13 l8 13 M276 486 l8 -13 l8 13 M270 500 l8 -13 l8 13 M286 508 l8 -13 l8 13"/>
+                <path d="M150 128 l7 -11 l7 11 M142 150 l7 -11 l7 11 M156 166 l7 -11 l7 11"/>
+                <path d="M176 520 l8 -12 l8 12 M204 524 l8 -12 l8 12 M232 522 l8 -12 l8 12"/>
+              </g>
+
+              <!-- islands -->
+              <g fill="#E8E3D6" stroke="#2E3A40" stroke-width="1.1">
+                <path d="M78 352 C 86 344 100 346 104 354 C 108 362 98 368 88 366 C 80 364 72 358 78 352 Z"/>
+                <path d="M104 372 C 112 364 124 366 126 374 C 128 382 118 388 108 386 C 100 384 98 378 104 372 Z"/>
+                <path d="M88 380 C 94 374 104 376 106 382 C 108 388 100 392 92 390 C 86 388 84 384 88 380 Z"/>
+              </g>
+
+              <!-- labels -->
+              <g font-family="'Cinzel', Georgia, serif" fill="#3B454B" paint-order="stroke" stroke="#E8E3D6" stroke-width="3.2" stroke-linejoin="round">
+                <text x="192" y="46" font-size="12" letter-spacing="2.2">THE WALL</text>
+                <text x="186" y="128" font-size="17" letter-spacing="3">THE NORTH</text>
+                <text x="184" y="316" font-size="10" letter-spacing="2">THE NECK</text>
+                <text x="164" y="404" font-size="14" letter-spacing="2.4">THE RIVERLANDS</text>
+                <text x="258" y="532" font-size="12" letter-spacing="2.2">THE VALE</text>
+                <text x="56" y="338" font-size="9.5" letter-spacing="1.6" fill="#2E454C" stroke="#C9D2D2">IRON ISLANDS</text>
+                <text x="356" y="250" font-size="11" letter-spacing="3" fill="#315159" stroke="#C9D2D2" transform="rotate(90 356 250)">THE NARROW SEA</text>
+                <text x="26" y="448" font-size="11" letter-spacing="3" fill="#315159" stroke="#C9D2D2" transform="rotate(-90 26 448)">THE SUNSET SEA</text>
+              </g>
+              <g font-family="'IBM Plex Sans', sans-serif" font-size="9.5" letter-spacing="0.7" fill="#1B2228" stroke="#E8E3D6" stroke-width="3" stroke-linejoin="round" paint-order="stroke">
+                <g><circle cx="222" cy="56" r="3.4" fill="#F7F4EC" stroke="#1B2228" stroke-width="1.3"/><text x="231" y="52">CASTLE BLACK</text></g>
+                <g><circle cx="212" cy="176" r="4.2" fill="#F7F4EC" stroke="#1B2228" stroke-width="1.4"/><text x="220" y="172">WINTERFELL</text></g>
+                <g><circle cx="287" cy="228" r="3.6" fill="#F7F4EC" stroke="#1B2228" stroke-width="1.3"/><text x="252" y="242">WHITE HARBOR</text></g>
+                <g><circle cx="242" cy="402" r="3.6" fill="#F7F4EC" stroke="#1B2228" stroke-width="1.3"/><text x="202" y="388">THE TWINS</text></g>
+                <g><circle cx="180" cy="458" r="3.6" fill="#F7F4EC" stroke="#1B2228" stroke-width="1.3"/><text x="150" y="476">RIVERRUN</text></g>
+                <g><circle cx="270" cy="452" r="3.6" fill="#F7F4EC" stroke="#1B2228" stroke-width="1.3"/><text x="278" y="448">HARRENHAL</text></g>
+                <g><circle cx="288" cy="594" r="4.6" fill="#1B2228"/><circle cx="288" cy="594" r="7.4" fill="none" stroke="#1B2228" stroke-width="0.9"/><text x="228" y="616">KING'S LANDING</text></g>
+                <g><circle cx="96" cy="358" r="3.2" fill="#F7F4EC" stroke="#1B2228" stroke-width="1.3"/><text x="70" y="376">PYKE</text></g>
+              </g>
+
+              <!-- cartouche -->
+              <g transform="translate(20 24)">
+                <rect x="0" y="0" width="148" height="44" fill="#F5F2EA" stroke="#7D878C" stroke-width="1"/>
+                <text x="9" y="17" font-family="'Cinzel', Georgia, serif" font-size="9" fill="#1B2228">PLATE II · WESTEROS</text>
+                <text x="9" y="33" font-family="'IM Fell English', Georgia, serif" font-style="italic" font-size="15" fill="#566066">The North to the Trident</text>
+              </g>
+              <!-- compass -->
+              <g transform="translate(404 84)" fill="none" stroke="#24333D" stroke-width="1">
+                <circle cx="0" cy="0" r="19"/><circle cx="0" cy="0" r="14" stroke-width="0.6" stroke-dasharray="1.5 4"/>
+                <path d="M0 -19 L4 0 L0 19 L-4 0 Z" fill="#F5F2EA"/>
+                <text x="-4" y="-26" font-family="'IBM Plex Sans', sans-serif" font-size="9" fill="#24333D" stroke="none">N</text>
+              </g>
+            </g>
+            <rect x="8" y="8" width="444" height="624" fill="none" stroke="#24333D" stroke-width="1.2"/>
+            <rect x="13" y="13" width="434" height="614" fill="none" stroke="#7D878C" stroke-width="0.7"/>
+          </svg>
+        </div>
+        <figcaption>Plate II · The North and the Riverlands
+          <em>Original cartography for Atlas. Positions follow the chronicles; no published or televised map is reproduced.</em>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ledger-table" aria-labelledby="claimants-title">
+    <div class="section-head">
+      <h2 id="claimants-title">Ledger · The five kings, 298–299 AC</h2>
+      <span>WAR OF THE FIVE KINGS</span>
+    </div>
+    <table>
+      <caption>Five men held or claimed a crown at once. The claims are listed as the books present them, without ruling on the better right.</caption>
+      <thead>
+        <tr><th class="num">No.</th><th>Claimant</th><th>Seat</th><th>Basis of claim</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">01</td><td class="name">Joffrey Baratheon</td><td class="seat">King's Landing</td><td class="claim">Presented as Robert I's heir; his paternity is contested by Stannis and by the record itself.</td></tr>
+        <tr><td class="num">02</td><td class="name">Stannis Baratheon</td><td class="seat">Dragonstone</td><td class="claim">Robert's eldest surviving brother; claims the throne by law and by the queen's supposed infidelity.</td></tr>
+        <tr><td class="num">03</td><td class="name">Renly Baratheon</td><td class="seat">Highgarden &amp; Storm's End</td><td class="claim">Robert's younger brother; crowned by the Tyrells and a southern alliance rather than by law.</td></tr>
+        <tr><td class="num">04</td><td class="name">Robb Stark</td><td class="seat">Winterfell &amp; Riverrun</td><td class="claim">Proclaimed King in the North by his northern bannermen after Eddard's execution.</td></tr>
+        <tr><td class="num">05</td><td class="name">Balon Greyjoy</td><td class="seat">Pyke</td><td class="claim">Crowned himself again to restore the Iron Islands' independence from the Iron Throne.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="disputed" aria-labelledby="disputed-title">
+    <p class="kicker">The record disagrees</p>
+    <h2 id="disputed-title">Three witnesses on the Dance of the Dragons, 129–131 AC</h2>
+    <div class="witnesses">
+      <article>
+        <h3>Grand Maester Munkun</h3>
+        <span class="role">Citadel history · later account</span>
+        <p>Writes after the war, from the Citadel's records and the testimony of men who served both courts. Careful with dates, partial to the rightful heir, and inclined to turn a civil war into a lesson in good government.</p>
+      </article>
+      <article>
+        <h3>Septon Eustace</h3>
+        <span class="role">Court account · close to the throne</span>
+        <p>Writes from inside the Red Keep, with a septon's eye for sin and a courtier's sense of what may be said about a king. Useful on mood and motive; generous to the Greens and to Aegon II.</p>
+      </article>
+      <article>
+        <h3>Mushroom</h3>
+        <span class="role">The fool's testimony · disputed by all</span>
+        <p>Claims to have seen everything and to have been trusted by everyone. No maester accepts his account at face value. Every maester reads it. He is often right about what people do when the doors are closed.</p>
+      </article>
+    </div>
+    <p class="verdict">The witnesses agree on who died and disagree on almost everything leading up to it. Atlas marks the disagreement rather than resolving it, because the argument is part of what the books are doing.</p>
+  </section>
+
+  <footer class="colophon">
+    <p><b>Colophon</b>Main titles in Cinzel Decorative. Chronicles, letters and editorial notes in IM Fell English. House names and navigation in Cinzel. Prophecy set in Uncial Antiqua. Body text in Cormorant Garamond. Dates and tables in IBM Plex Mono; product shell in IBM Plex Sans.</p>
+    <p><b>Inks</b>Limewash, slate, blackened navy, cold grey, bronze, marsh green. Blood red is reserved for conflict and for the mark of a disputed record.</p>
+    <p><b>Heraldry &amp; maps</b>House marks are original geometric devices drawn for the atlas. Cartography is hand-authored vector work: hachured survey, ruled borders, no borrowed artwork.</p>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,417 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ContentStatus {
+  DRAFT
+  REVIEW
+  PUBLISHED
+}
+
+enum EntityType {
+  CHARACTER
+  LOCATION
+  FACTION
+  EVENT
+  ERA
+  ARTIFACT
+  SPECIES
+  STORY
+}
+
+enum RelationKind {
+  KINSHIP
+  ALLEGIANCE
+  CONFLICT
+  ALLIANCE
+  GUIDANCE
+  RESIDENCE
+  ORIGIN
+  EVENT_PARTICIPATION
+  SUCCESSION
+  ROMANCE
+  OTHER
+}
+
+enum Certainty {
+  ESTABLISHED
+  APPROXIMATE
+  DISPUTED
+  RELATIVE
+}
+
+enum LocationKind {
+  REGION
+  SETTLEMENT
+  LANDMARK
+}
+
+enum FactionKind {
+  HOUSE
+  ORDER
+  REALM
+  INSTITUTION
+  ORGANIZATION
+  OTHER
+}
+
+enum MapFeatureKind {
+  LAND
+  ISLAND
+  FOREST
+  MOUNTAIN_RANGE
+  RIVER
+  ROAD
+  ROUTE
+  BORDER
+  REGION
+  SPECIAL
+}
+
+enum SourceKind {
+  PRIMARY
+  SECONDARY
+  REFERENCE
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+model Universe {
+  id                String         @id @default(uuid())
+  slug              String         @unique
+  title             String
+  author            String
+  tagline           String         @db.Text
+  editionLabel      String
+  ordinal           Int            @unique
+  themeKey          String
+  status            ContentStatus  @default(PUBLISHED)
+  overviewTitle     String
+  overview          String         @db.Text
+  timelineNote      String?        @db.Text
+  primaryWorks      String[]
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  characters        Character[]
+  locations         Location[]
+  factions          Faction[]
+  events            Event[]
+  eras              Era[]
+  artifacts         Artifact[]
+  species           Species[]
+  stories           Story[]
+  relationships     Relationship[]
+  maps              AtlasMap[]
+  sources           Source[]
+  entitySources     EntitySource[]
+  mediaAssets       MediaAsset[]
+  revisions         Revision[]
+}
+
+model Character {
+  id          String        @id @default(uuid())
+  universeId  String
+  universe    Universe      @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  slug        String
+  name        String
+  epithet     String        @default("")
+  born        String?
+  died        String?
+  people      String?
+  role        String?
+  summary     String        @db.Text
+  body        String        @db.Text
+  status      ContentStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@unique([universeId, slug])
+  @@index([universeId, status])
+}
+
+model Location {
+  id           String        @id @default(uuid())
+  universeId   String
+  universe     Universe      @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  slug         String
+  name         String
+  kind         LocationKind
+  parentId     String?
+  parent       Location?     @relation("LocationTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children     Location[]    @relation("LocationTree")
+  summary      String        @db.Text
+  body         String        @db.Text
+  status       ContentStatus @default(PUBLISHED)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  mapFeatures  MapFeature[]
+
+  @@unique([universeId, slug])
+  @@index([universeId, kind])
+  @@index([universeId, status])
+}
+
+model Faction {
+  id          String        @id @default(uuid())
+  universeId  String
+  universe    Universe      @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  slug        String
+  name        String
+  kind        FactionKind
+  seat        String?
+  motto       String?
+  accent      String?
+  summary     String        @db.Text
+  body        String        @db.Text
+  status      ContentStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@unique([universeId, slug])
+  @@index([universeId, status])
+}
+
+model Era {
+  id          String        @id @default(uuid())
+  universeId  String
+  universe    Universe      @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  slug        String
+  name        String
+  order       Int
+  startLabel  String?
+  endLabel    String?
+  summary     String        @db.Text
+  body        String        @db.Text
+  status      ContentStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  events      Event[]
+
+  @@unique([universeId, slug])
+  @@index([universeId, order])
+}
+
+model Event {
+  id          String        @id @default(uuid())
+  universeId  String
+  universe    Universe      @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  slug        String
+  name        String
+  dateLabel   String
+  sortYear    Int
+  certainty   Certainty     @default(ESTABLISHED)
+  eraId       String?
+  era         Era?          @relation(fields: [eraId], references: [id], onDelete: SetNull)
+  summary     String        @db.Text
+  body        String        @db.Text
+  status      ContentStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@unique([universeId, slug])
+  @@index([universeId, sortYear])
+  @@index([universeId, status])
+}
+
+model Artifact {
+  id          String        @id @default(uuid())
+  universeId  String
+  universe    Universe      @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  slug        String
+  name        String
+  kind        String        @default("")
+  summary     String        @db.Text
+  body        String        @db.Text
+  status      ContentStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@unique([universeId, slug])
+  @@index([universeId, status])
+}
+
+model Species {
+  id          String        @id @default(uuid())
+  universeId  String
+  universe    Universe      @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  slug        String
+  name        String
+  kind        String        @default("")
+  summary     String        @db.Text
+  body        String        @db.Text
+  status      ContentStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@unique([universeId, slug])
+  @@index([universeId, status])
+}
+
+model Story {
+  id          String        @id @default(uuid())
+  universeId  String
+  universe    Universe      @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  slug        String
+  name        String
+  year        String
+  medium      String        @default("Novel")
+  order       Int
+  summary     String        @db.Text
+  body        String        @db.Text
+  status      ContentStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@unique([universeId, slug])
+  @@index([universeId, order])
+}
+
+model Relationship {
+  id          String        @id @default(uuid())
+  universeId  String
+  universe    Universe      @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  fromType    EntityType
+  fromId      String
+  toType      EntityType
+  toId        String
+  kind        RelationKind  @default(OTHER)
+  label       String
+  description String        @default("") @db.Text
+  certainty   Certainty     @default(ESTABLISHED)
+  status      ContentStatus @default(PUBLISHED)
+  sortOrder   Int           @default(0)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@unique([universeId, fromType, fromId, toType, toId, label])
+  @@index([universeId, fromId])
+  @@index([universeId, toId])
+}
+
+model AtlasMap {
+  id          String        @id @default(uuid())
+  universeId  String
+  universe    Universe      @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  slug        String
+  name        String
+  caption     String        @db.Text
+  summary     String        @db.Text
+  centerLon   Float         @default(0)
+  centerLat   Float         @default(0)
+  zoom        Float         @default(1)
+  sortOrder   Int           @default(0)
+  status      ContentStatus @default(PUBLISHED)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  features    MapFeature[]
+
+  @@unique([universeId, slug])
+}
+
+model MapFeature {
+  id          String         @id @default(uuid())
+  mapId       String
+  map         AtlasMap       @relation(fields: [mapId], references: [id], onDelete: Cascade)
+  locationId  String?
+  location    Location?      @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  name        String
+  kind        MapFeatureKind
+  geometry    Json
+  properties  Json?
+  sortOrder   Int            @default(0)
+
+  @@index([mapId, kind])
+  @@index([mapId, locationId])
+}
+
+model Source {
+  id           String         @id @default(uuid())
+  universeId   String
+  universe     Universe       @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  slug         String
+  title        String
+  author       String?
+  kind         SourceKind
+  year         String?
+  publisher    String?
+  url          String?
+  note         String?        @db.Text
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  entityLinks  EntitySource[]
+
+  @@unique([universeId, slug])
+}
+
+model EntitySource {
+  id          String       @id @default(uuid())
+  universeId  String
+  universe    Universe     @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  sourceId    String
+  source      Source       @relation(fields: [sourceId], references: [id], onDelete: Cascade)
+  entityType  EntityType
+  entityId    String
+  note        String?
+  createdAt   DateTime     @default(now())
+
+  @@unique([sourceId, entityType, entityId])
+  @@index([universeId, entityType, entityId])
+}
+
+model Revision {
+  id           String       @id @default(uuid())
+  universeId   String
+  universe     Universe     @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  entityType   EntityType
+  entityId     String
+  entityLabel  String?
+  action       String
+  snapshot     Json
+  note         String?
+  authorId     String?
+  author       User?        @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  createdAt    DateTime     @default(now())
+
+  @@index([universeId, entityType, entityId, createdAt])
+  @@index([createdAt])
+}
+
+model MediaAsset {
+  id            String    @id @default(uuid())
+  universeId    String
+  universe      Universe  @relation(fields: [universeId], references: [id], onDelete: Cascade)
+  path          String    @unique
+  alt           String
+  caption       String?
+  credit        String?
+  license       String?
+  mimeType      String
+  width         Int?
+  height        Int?
+  uploadedById  String?
+  createdAt     DateTime  @default(now())
+
+  @@index([universeId])
+}
+
+model User {
+  id            String      @id @default(uuid())
+  email         String      @unique
+  name          String
+  passwordHash  String
+  role          Role        @default(EDITOR)
+  active        Boolean     @default(true)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  revisions     Revision[]
+}

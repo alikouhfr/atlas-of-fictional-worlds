@@ -1,0 +1,36 @@
+{
+  "name": "atlas-of-fictional-worlds",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "bun@1.3.0",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "e2e": "playwright test",
+    "verify": "turbo run type-check lint test build && playwright test",
+    "db:generate": "bun run --cwd packages/database generate",
+    "db:migrate": "bun run --cwd packages/database migrate",
+    "db:seed": "bun run --cwd packages/database seed",
+    "db:ping": "bun run --cwd packages/database ping",
+    "db:validate": "bun run --cwd packages/database validate",
+    "type-check": "turbo run type-check"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24.0.0",
+    "dotenv": "18.0.10",
+    "eslint": "10.17.0",
+    "turbo": "2.11.17",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2"
+  }
+}

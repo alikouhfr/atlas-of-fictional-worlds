@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas of Fictional Worlds · Shadow and Bone · Art direction plate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+SC:wght@500;600&family=Cormorant+Unicase:wght@500;600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Marcellus+SC&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bone: #EFEAE0;
+    --surface: #F7F3EA;
+    --card: #FAF7F0;
+    --ink: #17323A;
+    --muted: #56686B;
+    --rule: #C7BAA5;
+    --rule-strong: #8F7F66;
+    --petrol: #14343B;
+    --petrol-deep: #0F282E;
+    --bronze: #9B7B45;
+    --corp: #8E2E36;
+    --eth: #2E5C8A;
+    --mat: #6A4A7A;
+    --kerch: #1F2F44;
+    --fjerdan: #DCE4E6;
+    --shu: #3F6B56;
+    --ui: "IBM Plex Sans", system-ui, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --display: "Cormorant SC", Georgia, serif;
+    --body: "Cormorant Garamond", Georgia, serif;
+    --imperial: "Cinzel", Georgia, serif;
+    --meta: "Marcellus SC", Georgia, serif;
+    --inscription: "Cormorant Unicase", Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bone);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 19.5px;
+    line-height: 1.54;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; }
+  ::selection { background: #C9D5D4; }
+
+  .atlas-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    padding: 13px clamp(18px, 3.2vw, 46px);
+    background: var(--petrol-deep);
+    color: #BFC9C8;
+    font-family: var(--meta); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--bone); font-family: var(--ui); font-weight: 600; white-space: nowrap; }
+  .brand svg { width: 20px; height: 20px; }
+  .brand span { font-weight: 400; color: #B3C0BF; }
+  .volumes { display: flex; gap: 26px; list-style: none; margin: 0; padding: 0; }
+  .volumes li { white-space: nowrap; }
+  .volumes .active { color: var(--bone); padding-bottom: 5px; border-bottom: 1px solid var(--bronze); }
+  .bar-folio { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.08em; white-space: nowrap; color: #B3C0BF; }
+
+  .page { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 clamp(18px, 3.4vw, 48px); }
+
+  /* Frontispiece: imperial title + file cover */
+  .frontispiece {
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(240px, 300px); gap: clamp(30px, 4vw, 64px);
+    align-items: start; padding: clamp(44px, 5.6vw, 84px) 0 clamp(28px, 3.4vw, 44px);
+  }
+  .eyebrow { margin: 0 0 20px; font-family: var(--meta); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--bronze); }
+  h1 {
+    margin: 0; font-family: var(--display); font-weight: 500;
+    font-size: clamp(48px, 6.4vw, 90px); line-height: 0.95; letter-spacing: 0.005em;
+  }
+  h1 .line { display: block; }
+  .deck { margin: 30px 0 0; max-width: 35em; font-family: var(--body); font-size: clamp(19px, 1.55vw, 22px); line-height: 1.44; color: var(--muted); }
+  .file-cover {
+    position: relative; border: 1px solid var(--ink); background: var(--surface); padding: 16px 18px 18px 34px;
+    box-shadow: 4px 4px 0 rgba(20, 52, 59, 0.14);
+  }
+  .ribbons { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; display: flex; flex-direction: column; }
+  .ribbons span { flex: 1; }
+  .ribbons .c { background: var(--corp); } .ribbons .e { background: var(--eth); } .ribbons .m { background: var(--mat); }
+  .file-cover .label { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font-family: var(--meta); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); }
+  .file-cover dl { margin: 0; }
+  .file-cover div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 10px; padding: 6px 0; }
+  .file-cover dt { font-family: var(--meta); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+  .file-cover dd { margin: 0; font-family: var(--body); font-size: 15.5px; line-height: 1.36; }
+  .file-cover .inscription { margin: 12px 0 0; font-family: var(--inscription); font-size: 15px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--bronze); }
+  .file-cover .stamp {
+    display: inline-block; margin-top: 8px; padding: 4px 8px; border: 1.5px solid var(--corp); color: var(--corp);
+    font-family: var(--imperial); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; transform: rotate(-1.4deg);
+  }
+
+  .catalogue-line {
+    display: flex; justify-content: space-between; gap: 24px; padding: 11px 0;
+    border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule);
+    font-family: var(--meta); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+  }
+  .catalogue-line b { font-weight: 500; color: var(--ink); }
+  .catalogue-line .folio { font-family: var(--mono); letter-spacing: 0.05em; white-space: nowrap; }
+
+  /* Opening: essay + typed field order */
+  .opening { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: clamp(30px, 4vw, 62px); padding: clamp(38px, 4.4vw, 62px) 0 clamp(44px, 5vw, 72px); }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin: 0 0 22px; padding-top: 14px; border-top: 1px solid var(--ink); }
+  .opening .section-head { grid-column: 1 / -1; padding-bottom: 14px; border-bottom: 1px solid var(--ink); margin-bottom: 0; }
+  .section-head h2 { margin: 0; font-family: var(--meta); font-weight: 400; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .section-head span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; }
+  .essay h2 { margin: 0 0 20px; font-family: var(--display); font-weight: 500; font-size: clamp(34px, 3.5vw, 48px); line-height: 1.06; letter-spacing: 0.005em; }
+  .essay p { margin: 0 0 1.02em; max-width: 64ch; font-family: var(--body); font-size: 20px; line-height: 1.55; }
+  .essay .lede::first-letter {
+    float: left; padding: 0.1em 0.12em 0 0; font-family: var(--display); font-weight: 500;
+    font-size: 4em; line-height: 0.84; color: var(--petrol);
+  }
+  .field-order {
+    align-self: start; background: var(--surface); border: 1px solid var(--rule); padding: 18px 18px 16px;
+    font-family: var(--mono); font-size: 11px; line-height: 1.65; color: var(--ink);
+  }
+  .field-order .order-head { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font-family: var(--imperial); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .field-order .order-head b { color: var(--corp); font-weight: 500; }
+  .field-order p { margin: 12px 0 0; }
+  .field-order .sig { margin-top: 14px; padding-top: 8px; border-top: 1px dashed var(--rule-strong); font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .orders { margin-top: 16px; }
+  .orders .o { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 10px; margin-bottom: 10px; }
+  .orders .swatch { width: 10px; height: 100%; min-height: 30px; }
+  .orders .o:nth-child(1) .swatch { background: var(--corp); }
+  .orders .o:nth-child(2) .swatch { background: var(--eth); }
+  .orders .o:nth-child(3) .swatch { background: var(--mat); }
+  .orders b { display: block; font-family: var(--meta); font-size: 11.5px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; }
+  .orders span.lines { font-family: var(--body); font-size: 14.5px; line-height: 1.4; color: var(--muted); }
+
+  /* Dossier */
+  .dossier-wrap { padding-bottom: clamp(46px, 5vw, 76px); }
+  .dossier { background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--petrol); padding: clamp(20px, 2.4vw, 30px); box-shadow: 5px 5px 0 rgba(20, 52, 59, 0.1); position: relative; }
+  .dossier-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--ink); margin-bottom: 22px; }
+  .dossier .kicker { margin: 0 0 8px; font-family: var(--meta); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .dossier h3 { margin: 0 0 2px; font-family: var(--display); font-weight: 500; font-size: clamp(34px, 3.4vw, 50px); line-height: 1; letter-spacing: 0.005em; }
+  .dossier .epithet { margin: 0; font-family: var(--body); font-style: italic; font-size: 18px; color: var(--muted); }
+  .dossier .stamp-big {
+    flex: 0 0 auto; margin-top: 6px; padding: 7px 12px; border: 2px solid var(--corp); color: var(--corp);
+    font-family: var(--imperial); font-weight: 500; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; transform: rotate(-2deg);
+  }
+  .dossier .stamp-big span { display: block; margin-top: 2px; font-family: var(--meta); font-weight: 400; font-size: 9px; letter-spacing: 0.08em; }
+  .dossier-grid { display: grid; grid-template-columns: 232px minmax(0, 1fr) 320px; gap: clamp(22px, 3vw, 44px); }
+  .dfacts { margin: 0; border-top: 1px solid var(--ink); }
+  .dfacts div { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+  .dfacts dt { font-family: var(--meta); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .dfacts dd { margin: 2px 0 0; font-family: var(--body); font-size: 17px; line-height: 1.36; }
+  .dbio p { margin: 0 0 0.9em; font-family: var(--body); font-size: 20px; line-height: 1.54; }
+  .drel .rail-label { margin: 0 0 3px; font-family: var(--meta); font-weight: 400; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .drel ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+  .drel li { padding: 9px 0; border-bottom: 1px solid var(--rule); font-family: var(--body); font-size: 16.5px; line-height: 1.4; }
+  .drel .kind { display: block; font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--bronze); }
+  .drel b { font-family: var(--meta); font-weight: 400; font-size: 12.5px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .drel em { display: block; margin-top: 2px; font-family: var(--body); font-style: italic; font-size: 15.5px; line-height: 1.38; color: var(--muted); }
+
+  /* War-room map band */
+  .war-room { background: var(--petrol); color: var(--bone); padding: clamp(40px, 4.6vw, 64px) 0 clamp(44px, 5vw, 66px); }
+  .war-room .head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 22px; padding-top: 14px; border-top: 1px solid rgba(239, 234, 224, 0.35); }
+  .war-room .head h2 { margin: 0; font-family: var(--imperial); font-weight: 500; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.2; letter-spacing: 0.05em; }
+  .war-room .head span { font-family: var(--meta); font-size: 10px; letter-spacing: 0.12em; color: #A9B9B9; white-space: nowrap; }
+  .war-room .lead-note { margin: 0 0 26px; max-width: 52ch; font-family: var(--body); font-size: 18px; line-height: 1.5; color: #C5CFCE; }
+  .war-plate { margin: 0; }
+  .war-plate .map-scroll { overflow-x: auto; background: #F3EFE4; padding: 10px; border: 1px solid rgba(239, 234, 224, 0.4); }
+  .war-plate svg { display: block; width: 100%; min-width: 720px; height: auto; }
+  .war-plate figcaption { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: 18px 40px; padding-top: 14px; font-family: var(--meta); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--bone); }
+  .war-plate figcaption em { font-family: var(--body); font-size: 15px; font-style: italic; line-height: 1.45; letter-spacing: 0; text-transform: none; color: #B7C4C4; }
+
+  /* Sequence */
+  .sequence { padding: clamp(44px, 5vw, 76px) 0 0; }
+  .sequence .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 8px; padding-top: 14px; border-top: 1px solid var(--ink); }
+  .sequence .section-head h2 { margin: 0; font-family: var(--meta); font-weight: 400; font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .sequence .section-head span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; color: var(--muted); white-space: nowrap; }
+  .sequence .disclaimer { margin: 10px 0 24px; max-width: 66ch; font-family: var(--body); font-style: italic; font-size: 16px; color: var(--muted); }
+  .phases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 40px; }
+  .phase { padding: 16px 0 18px; border-top: 1px solid var(--ink); }
+  .phase .no { display: block; margin-bottom: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--bronze); }
+  .phase h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 500; font-size: 23px; line-height: 1.15; letter-spacing: 0.005em; }
+  .phase p { margin: 0; font-family: var(--body); font-size: 16.5px; line-height: 1.46; color: var(--muted); }
+
+  .colophon {
+    display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 28px;
+    margin-top: clamp(50px, 5.4vw, 80px); padding: 20px 0 54px; border-top: 3px solid var(--petrol);
+    font-family: var(--body); font-size: 15px; line-height: 1.46; color: var(--muted);
+  }
+  .colophon b { display: block; margin-bottom: 6px; font-family: var(--meta); font-weight: 400; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--petrol); }
+
+  @media (max-width: 1040px) {
+    .dossier-grid { grid-template-columns: 210px minmax(0, 1fr); }
+    .dossier-grid .drel { grid-column: 1 / -1; }
+    .opening { grid-template-columns: 1fr; }
+    .field-order { max-width: 460px; }
+    .phases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 780px) {
+    .frontispiece { grid-template-columns: 1fr; }
+    .volumes, .bar-folio { display: none; }
+    .catalogue-line { flex-direction: column; gap: 6px; }
+    .dossier-head { flex-direction: column; gap: 14px; }
+    .dossier-grid { grid-template-columns: 1fr; gap: 22px; }
+    .war-room .head { flex-direction: column; gap: 6px; }
+    .war-plate figcaption { grid-template-columns: 1fr; }
+    .phases { grid-template-columns: 1fr; gap: 0; }
+    .colophon { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="atlas-bar" aria-label="Atlas of Fictional Worlds">
+  <span class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      <circle cx="12" cy="12" r="9.2"/><ellipse cx="12" cy="12" rx="4.1" ry="9.2"/><path d="M2.8 12h18.4M5.4 6.6h13.2M5.4 17.4h13.2"/>
+    </svg>
+    Atlas <span>of Fictional Worlds</span>
+  </span>
+  <nav aria-label="Volumes">
+    <ul class="volumes">
+      <li>I · The Lord of the Rings</li>
+      <li>II · A Song of Ice and Fire</li>
+      <li>III · Harry Potter</li>
+      <li class="active">IV · Shadow and Bone</li>
+    </ul>
+  </nav>
+  <span class="bar-folio">VOL. IV · FOL. 1</span>
+</header>
+
+<main>
+  <div class="page">
+    <section class="frontispiece">
+      <div>
+        <p class="eyebrow">The Grishaverse · Ravka and its neighbours · A war archive</p>
+        <h1><span class="line">Shadow</span><span class="line">and Bone</span></h1>
+        <p class="deck">A dossier of Ravka and the countries around it: the Fold that cuts the map in two, the orders that fight over it, and the paperwork that follows every order.</p>
+      </div>
+      <aside class="file-cover" aria-label="Archive file">
+        <div class="ribbons" aria-hidden="true"><span class="c"></span><span class="e"></span><span class="m"></span></div>
+        <p class="label">Grisha archive · file cover</p>
+        <dl>
+          <div><dt>Volume</dt><dd>IV</dd></div>
+          <div><dt>File</dt><dd>RAVKA / IV / SB</dd></div>
+          <div><dt>Works</dt><dd>Shadow and Bone trilogy; Six of Crows duology; King of Scars duology</dd></div>
+          <div><dt>Orders</dt><dd>Corporalki · Etherealki · Materialki</dd></div>
+          <div><dt>Map</dt><dd>Ravka and the Shadow Fold</dd></div>
+        </dl>
+        <span class="stamp">Second Army · priority</span>
+        <p class="inscription">Ravka · Second Army</p>
+      </aside>
+    </section>
+
+    <div class="catalogue-line">
+      <span><b>Primary works</b> · Shadow and Bone (2012) · Siege and Storm (2013) · Ruin and Rising (2014) · Six of Crows (2015) · Crooked Kingdom (2016) · King of Scars (2019) · Rule of Wolves (2021)</span>
+      <span class="folio">VOL. IV · RAVKA · KERCH · FJERDA · SHU HAN</span>
+    </div>
+
+    <section class="opening" aria-labelledby="essay-title">
+      <div class="section-head">
+        <h2 id="essay-title">The country cut in two</h2>
+        <span>OPENING FILE · RAVKA</span>
+      </div>
+      <article class="essay">
+        <p class="lede">Ravka is a country that cannot get across its own middle. The Shadow Fold lies between its western ports and its eastern court, a strip of darkness no ship can sail and no road can go around. Leigh Bardugo's trilogy begins with the crossing, and the world of the books is organized by what that crossing costs: Grisha conscripts, a king's army, a church that makes a saint of a summoner, and an enemy who calls the dark his country.</p>
+        <p>Bardugo's Europe is a set of neighbours, not a painted backdrop. Ravka has a tsarist court and a soldier's coat; Fjerda has a northern cold and an old witch-hunting faith; Shu Han is a rival empire to the south; Kerch is a merchant island of canals, banks and contract law; Novyi Zem is the farming country across the True Sea. Every border is drawn by conflict, and every Grisha on the road is a reminder that the orders are not only a magical caste. They are a people who have been hunted.</p>
+        <p>This volume follows the paperwork of that world: dossier covers, stamped orders, ledgers of skirmishes, the three orders' colours used as ribbon markers, and the Fold drawn as an actual tear in the map. Where the novels give no calendar for an event, the atlas orders it by narrative sequence and says so.</p>
+      </article>
+      <aside class="field-order" aria-label="Field order">
+        <div class="order-head"><span>Field order · 2nd Army</span><b>Priority</b></div>
+        <p>Every crossing of the Fold is a military decision. It consumes powder, daylight and lives, and it requires the written consent of an officer who will not be on the skiff.</p>
+        <p>This archive keeps the orders beside the maps. A movement without a document is a rumour. A document without a map is a lie with good handwriting.</p>
+        <div class="orders">
+          <div class="o"><span class="swatch"></span><span><b>Corporalki · crimson</b><span class="lines">Healers and Heartrenders. The body's own order.</span></span></div>
+          <div class="o"><span class="swatch"></span><span><b>Etherealki · blue</b><span class="lines">Squallers, Inferni, Tidemakers. Summoners of wind, fire and water.</span></span></div>
+          <div class="o"><span class="swatch"></span><span><b>Materialki · purple</b><span class="lines">Alkemi and Fabrikators. Powders, alloys and made things.</span></span></div>
+        </div>
+        <p class="sig">Filed by the Second Army · copy to the Little Palace</p>
+      </aside>
+    </section>
+
+    <section class="dossier-wrap" aria-labelledby="dossier-title">
+      <div class="section-head">
+        <h2 id="dossier-title">Subject file · the Sun Summoner</h2>
+        <span>FILE 04 · LITTLE PALACE</span>
+      </div>
+      <article class="dossier">
+        <div class="dossier-head">
+          <div>
+            <p class="kicker">Subject file · Etherealki</p>
+            <h3>Alina Starkov</h3>
+            <p class="epithet">Sun Summoner, of Keramzin</p>
+          </div>
+          <div class="stamp-big">Second Army<span>Eyes only · priority</span></div>
+        </div>
+        <div class="dossier-grid">
+          <dl class="dfacts">
+            <div><dt>Origin</dt><dd>Keramzin orphanage, Ravka</dd></div>
+            <div><dt>Posted</dt><dd>First Army · cartographer corps</dd></div>
+            <div><dt>Order</dt><dd>Etherealki · Sun Summoner</dd></div>
+            <div><dt>Station</dt><dd>Little Palace, Os Alta</dd></div>
+            <div><dt>Raised with</dt><dd>Malyen Oretsev, tracker</dd></div>
+          </dl>
+          <div class="dbio">
+            <p>Alina Starkov grew up at the orphanage in Keramzin with Malyen Oretsev, was tested for Grisha power as a child and found wanting, and entered the First Army as a cartographer. Her power surfaced when volcra attacked a crossing of the Shadow Fold.</p>
+            <p>She was taken to the Little Palace as the first Sun Summoner in living memory. Her training under Baghra and her public role as Ravka's hope are, in different ways, a form of conscription. The court calls her a saint. The Second Army calls her a weapon. The record notes that nobody asked her.</p>
+          </div>
+          <div class="drel">
+            <p class="rail-label">Cross-references</p>
+            <ul>
+              <li><span class="kind">Friend · tracker</span><b>Malyen Oretsev</b><em>Grew up with her at Keramzin; follows her to the Little Palace and across the Fold.</em></li>
+              <li><span class="kind">Commander</span><b>The Darkling</b><em>Leads the Second Army; has waited a long time for a Sun Summoner.</em></li>
+              <li><span class="kind">Teacher</span><b>Baghra</b><em>Teaches her to summon; tells her more than she wants to hear.</em></li>
+              <li><span class="kind">Ally at court</span><b>Genya Safin</b><em>Grisha confidante at the Little Palace who knows how the court lies.</em></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+  </div>
+
+  <section class="war-room" aria-labelledby="war-title">
+    <div class="page">
+      <div class="head">
+        <h2 id="war-title">Ravka and the Shadow Fold</h2>
+        <span>MAP PLATE V · ORIGINAL CARTOGRAPHY</span>
+      </div>
+      <p class="lead-note">The Fold runs north to south through the middle of Ravka. Kribirsk sits on the western side; Os Alta and the Little Palace lie to the east. The skiff route is the only civilian crossing the Second Army permits.</p>
+      <figure class="war-plate">
+        <div class="map-scroll">
+          <svg viewBox="0 0 1040 600" role="img" aria-label="Map plate of Ravka and the Shadow Fold">
+            <defs>
+              <pattern id="sbHatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+                <line x1="0" y1="0" x2="0" y2="10" stroke="#7B8789" stroke-width="0.8"/>
+              </pattern>
+              <pattern id="sbFold" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                <line x1="0" y1="0" x2="0" y2="9" stroke="#6C7A7D" stroke-width="1"/>
+              </pattern>
+              <pattern id="sbTrees" width="17" height="17" patternUnits="userSpaceOnUse">
+                <circle cx="5" cy="9" r="2.2" fill="#6D7F6E"/><path d="M5 11.2v3" stroke="#6D7F6E" stroke-width="0.8"/>
+                <circle cx="13" cy="4" r="2" fill="#6D7F6E"/>
+              </pattern>
+              <linearGradient id="sbSea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#B3C9CE"/>
+                <stop offset="1" stop-color="#A3BDC2"/>
+              </linearGradient>
+              <clipPath id="sbClip"><rect x="22" y="22" width="996" height="556"/></clipPath>
+            </defs>
+            <rect x="0.5" y="0.5" width="1039" height="599" fill="url(#sbSea)"/>
+
+            <g clip-path="url(#sbClip)">
+              <!-- main continent -->
+              <path d="M388 22 C 360 70 344 118 356 170 C 344 214 326 262 336 310 C 330 352 320 392 340 430 C 356 462 380 480 372 512 C 392 540 438 560 486 570 L 1018 570 L 1018 22 Z"
+                    fill="#EFE8D8" stroke="#C4B9A4" stroke-width="8"/>
+              <path d="M388 22 C 360 70 344 118 356 170 C 344 214 326 262 336 310 C 330 352 320 392 340 430 C 356 462 380 480 372 512 C 392 540 438 560 486 570 L 1018 570 L 1018 22 Z"
+                    fill="none" stroke="#273A3F" stroke-width="1.5"/>
+
+              <!-- Fjerda wash -->
+              <path d="M388 22 C 360 70 344 118 356 170 C 420 142 512 138 620 146 C 760 154 900 150 1018 140 L 1018 22 Z" fill="#D7E2E4" opacity="0.85"/>
+              <path d="M356 170 C 420 142 512 138 620 146 C 760 154 900 150 1018 140" fill="none" stroke="#405A5E" stroke-width="1.1" stroke-dasharray="6 5"/>
+
+              <!-- Shu Han wash -->
+              <path d="M446 478 C 560 486 700 470 830 476 C 910 480 964 472 1018 466 L 1018 570 L 486 570 C 470 550 452 516 446 478 Z" fill="#D7E0CD" opacity="0.9"/>
+              <path d="M446 478 C 560 486 700 470 830 476 C 910 480 964 472 1018 466" fill="none" stroke="#3F6B56" stroke-width="1.1" stroke-dasharray="6 5"/>
+
+              <!-- rivers -->
+              <g fill="none" stroke="#4F747C" stroke-width="1.7" stroke-linecap="round">
+                <path d="M706 148 C 720 220 700 292 720 366 C 732 412 752 444 772 468"/>
+                <path d="M392 184 C 402 240 382 298 400 356 C 410 396 420 436 438 470"/>
+                <path d="M590 148 C 566 190 574 228 590 264"/>
+              </g>
+
+              <!-- hills / mountains -->
+              <g fill="none" stroke="#38474A" stroke-width="1.4" stroke-linejoin="round">
+                <path d="M520 512 l9 -15 l9 15 M552 506 l9 -15 l9 15 M584 500 l9 -15 l9 15 M618 494 l9 -15 l9 15 M860 488 l9 -15 l9 15 M892 486 l9 -15 l9 15 M924 486 l9 -15 l9 15 M956 488 l9 -15 l9 15 M856 186 l9 -15 l9 15 M888 178 l9 -15 l9 15 M920 174 l9 -15 l9 15 M952 176 l9 -15 l9 15"/>
+              </g>
+
+              <!-- small forest east of the Fold -->
+              <path d="M760 262 C 804 250 842 264 852 296 C 860 330 838 358 806 356 C 774 352 750 324 754 292 Z" fill="#D5DDCA" stroke="#6D7F6E" stroke-width="1.1"/>
+              <path d="M760 262 C 804 250 842 264 852 296 C 860 330 838 358 806 356 C 774 352 750 324 754 292 Z" fill="url(#sbTrees)" opacity="0.8"/>
+
+              <!-- the Fold: ragged vertical tear -->
+              <path d="M500 152 C 474 196 468 232 486 270 C 502 302 496 334 486 362 C 478 388 486 420 512 464 L 566 464 C 540 424 546 388 552 358 C 558 326 546 296 538 266 C 530 232 540 194 526 152 Z"
+                    fill="#1A2022" stroke="#0B1214" stroke-width="1.4"/>
+              <path d="M500 152 C 474 196 468 232 486 270 C 502 302 496 334 486 362 C 478 388 486 420 512 464 L 566 464 C 540 424 546 388 552 358 C 558 326 546 296 538 266 C 530 232 540 194 526 152 Z"
+                    fill="url(#sbFold)" opacity="0.5"/>
+              <path d="M494 158 C 470 198 462 232 480 270 C 496 304 490 336 480 364 C 472 390 480 422 504 462" fill="none" stroke="#8C9A9C" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.7"/>
+              <text x="516" y="226" transform="rotate(90 516 226)" font-family="'IBM Plex Mono', monospace" font-size="10.5" letter-spacing="3" fill="#F1EADC">THE SHADOW FOLD</text>
+
+              <!-- Kerch -->
+              <path d="M112 430 C 140 414 178 424 196 446 C 216 470 214 508 192 530 C 168 550 132 546 112 522 C 94 498 94 454 112 430 Z" fill="#E6DDCB" stroke="#1F2F44" stroke-width="1.3"/>
+              <path d="M128 444 C 150 436 174 446 184 464 M166 520 C 186 500 194 474 190 452" fill="none" stroke="#1F2F44" stroke-width="0.8" opacity="0.6"/>
+
+              <!-- skiff route -->
+              <path d="M440 336 C 480 328 522 332 560 336 C 582 338 594 338 606 334" fill="none" stroke="#F1EADC" stroke-width="3.4" opacity="0.55"/>
+              <path d="M440 336 C 480 328 522 332 560 336 C 582 338 594 338 606 334" fill="none" stroke="#17323A" stroke-width="1.7" stroke-dasharray="5 5"/>
+
+              <!-- labels -->
+              <g font-family="'Marcellus SC', Georgia, serif" font-weight="400" fill="#2B3F43" paint-order="stroke" stroke="#EFE8D8" stroke-width="3.6" stroke-linejoin="round">
+                <text x="488" y="96" font-size="21" letter-spacing="5">FJERDA</text>
+                <text x="704" y="356" font-size="27" letter-spacing="7">RAVKA</text>
+                <text x="360" y="296" font-size="12" letter-spacing="2.6" fill="#4B5C5F">WEST RAVKA</text>
+                <text x="574" y="322" font-size="11" letter-spacing="2.4" fill="#4B5C5F">EAST RAVKA</text>
+                <text x="738" y="540" font-size="20" letter-spacing="5">SHU HAN</text>
+                <text x="142" y="474" font-size="11.5" letter-spacing="2.6" fill="#1F2F44" stroke="#E6DDCB">KERCH</text>
+                <text x="74" y="318" font-size="12" letter-spacing="3.6" fill="#33525A" stroke="#A8C0C5" transform="rotate(-90 74 318)">THE TRUE SEA</text>
+              </g>
+              <g font-family="'Marcellus SC', Georgia, serif" font-size="11" letter-spacing="0.8" fill="#17323A" paint-order="stroke" stroke="#EFE8D8" stroke-width="3.2" stroke-linejoin="round">
+                <g><circle cx="430" cy="332" r="4.4" fill="#F7F2E7" stroke="#14262B" stroke-width="1.6"/><text x="392" y="352">KRIBIRSK</text></g>
+                <g><circle cx="668" cy="244" r="4.6" fill="#F7F2E7" stroke="#14262B" stroke-width="1.6"/><text x="678" y="240">OS ALTA</text></g>
+                <g><circle cx="642" cy="268" r="3.6" fill="#14262B"/><text x="628" y="290">LITTLE PALACE</text></g>
+                <g><circle cx="858" cy="322" r="3.4" fill="#F7F2E7" stroke="#14262B" stroke-width="1.5"/><text x="808" y="342">CHERNAST</text></g>
+                <g><circle cx="184" cy="486" r="4" fill="#1F2F44"/><text x="196" y="504">KETTERDAM</text></g>
+              </g>
+              <g font-family="'Cormorant Garamond', Georgia, serif" font-style="italic" font-size="14" fill="#33525A" stroke="#A8C0C5" paint-order="stroke" stroke-width="3">
+                <text x="50" y="380">to Novyi Zem</text>
+              </g>
+
+              <!-- legend -->
+              <g transform="translate(808 46)">
+                <rect x="0" y="0" width="182" height="70" fill="#F5F1E6" stroke="#8F7F66" stroke-width="1"/>
+                <rect x="12" y="16" width="22" height="10" fill="#1A2022"/>
+                <text x="44" y="25" font-family="'Marcellus SC', Georgia, serif" font-size="9.5" fill="#17323A" letter-spacing="0.4">THE SHADOW FOLD</text>
+                <path d="M12 46 h22" stroke="#17323A" stroke-width="2" stroke-dasharray="4 4"/>
+                <text x="44" y="49" font-family="'Marcellus SC', Georgia, serif" font-size="9.5" fill="#17323A" letter-spacing="0.4">SKIFF ROUTE</text>
+              </g>
+
+              <!-- cartouche -->
+              <g transform="translate(36 36)">
+                <rect x="0" y="0" width="226" height="56" fill="#F5F1E6" stroke="#273A3F" stroke-width="1"/>
+                <text x="12" y="21" font-family="'Marcellus SC', Georgia, serif" font-size="9.5" letter-spacing="1.4" fill="#14343B">PLATE V · THE GRISHAVERSE</text>
+                <text x="12" y="43" font-family="'Cormorant SC', Georgia, serif" font-weight="600" font-size="24" fill="#14343B">Ravka &amp; the Fold</text>
+              </g>
+              <!-- compass -->
+              <g transform="translate(86 164)" fill="none" stroke="#273A3F" stroke-width="1.1">
+                <circle cx="0" cy="0" r="22"/><circle cx="0" cy="0" r="16" stroke-width="0.6" stroke-dasharray="1.5 4"/>
+                <path d="M0 -22 L4.5 0 L0 22 L-4.5 0 Z" fill="#F5F1E6"/>
+                <text x="-4.5" y="-29" font-family="'IBM Plex Sans', sans-serif" font-size="9.5" fill="#273A3F" stroke="none">N</text>
+              </g>
+            </g>
+            <rect x="9" y="9" width="1022" height="582" fill="none" stroke="#273A3F" stroke-width="1.2"/>
+            <rect x="14.5" y="14.5" width="1011" height="571" fill="none" stroke="#8F7F66" stroke-width="0.7"/>
+          </svg>
+        </div>
+        <figcaption>
+          <span>Plate V · Ravka, the Shadow Fold and its neighbours</span>
+          <em>Original cartography for Atlas. Positions follow the novels; no published map or screen map is reproduced.</em>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="page">
+    <section class="sequence" aria-labelledby="sequence-title">
+      <div class="section-head">
+        <h2 id="sequence-title">Sequence · the Grishaverse has no master calendar</h2>
+        <span>ORDERED BY NARRATIVE, NOT BY YEAR</span>
+      </div>
+      <p class="disclaimer">The novels do not date most events on a single calendar. Atlas keeps the order and refuses to invent the years.</p>
+      <div class="phases">
+        <article class="phase">
+          <span class="no">PHASE I</span>
+          <h3>The making of the Fold</h3>
+          <p>Ravka wakes to find its middle gone. The court blames the Black Heretic; the Second Army's own history is less eager to explain.</p>
+        </article>
+        <article class="phase">
+          <span class="no">PHASE II</span>
+          <h3>The Fold years</h3>
+          <p>Crossings between west and east go by skiff, under armed guard, when they go at all.</p>
+        </article>
+        <article class="phase">
+          <span class="no">PHASE III</span>
+          <h3>A Sun Summoner at the Little Palace</h3>
+          <p>Alina Starkov's power wakes during a crossing. She is taken to Os Alta and shown to the court.</p>
+        </article>
+        <article class="phase">
+          <span class="no">PHASE IV</span>
+          <h3>The civil war</h3>
+          <p>The Second Army turns from the king's war to the Darkling's own, and Ravka fights a war inside itself.</p>
+        </article>
+        <article class="phase">
+          <span class="no">PHASE V</span>
+          <h3>The Ice Court</h3>
+          <p>In Ketterdam, a crew of thieves is offered a fortune to break into Fjerda's most secure prison.</p>
+        </article>
+        <article class="phase">
+          <span class="no">PHASE VI</span>
+          <h3>A king in Ravka</h3>
+          <p>Nikolai Lantsov takes the throne of a country still coming apart, and the Grishaverse opens its second trilogy.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <p><b>Colophon</b>Primary headings in Cormorant SC. Body text in Cormorant Garamond. Imperial titles and the map head in Cinzel. Secondary headings and metadata in Marcellus SC. Ravkan inscription line in Cormorant Unicase: the intended Ravkan Book face could not be sourced, so this plaque stands in for it. Orders and stamps in IBM Plex Mono; product shell in IBM Plex Sans.</p>
+      <p><b>Inks</b>Imperial petrol, bone, bronze, Kerch navy, Fjerdan ice, Shu jade. Order colours: Corporalki crimson, Etherealki blue, Materialki purple, used as ribbons and tab marks.</p>
+      <p><b>Maps &amp; marks</b>The Shadow Fold is drawn as a tear across the plate. Cartography is original hand-authored vector work; the double-eagle motif is left to the court, not copied here.</p>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

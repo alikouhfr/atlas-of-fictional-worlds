@@ -1,0 +1,33 @@
+{
+  "name": "@atlas/admin",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3002",
+    "build": "next build",
+    "start": "next start -p 3002",
+    "lint": "eslint .",
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@atlas/auth": "workspace:*",
+    "@atlas/database": "workspace:*",
+    "@atlas/domain": "workspace:*",
+    "@atlas/ui": "workspace:*",
+    "bcryptjs": "3.0.3",
+    "lucide-react": "1.96.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@atlas/config": "workspace:*",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "dotenv": "18.0.10",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  }
+}

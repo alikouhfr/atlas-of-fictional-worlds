@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "../../../../packages/ui/src/styles/atlas.css";
+@source "../../../../packages/ui/src";
+
+:root {
+  --atlas-font-display: var(--font-plex-serif), "IBM Plex Serif", Georgia, serif;
+  --atlas-font-editorial: var(--font-plex-serif), "IBM Plex Serif", Georgia, serif;
+}
+
+body {
+  background: var(--atlas-bg);
+}
+
+.admin-panel {
+  border: 1px solid var(--atlas-rule);
+  background: var(--atlas-surface);
+}
+
+.admin-figure {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.admin-sidebar {
+  background: var(--atlas-ink);
+  color: var(--atlas-bg);
+}
+
+.admin-sidebar-muted {
+  color: color-mix(in srgb, var(--atlas-bg) 62%, var(--atlas-ink));
+}
+
+.admin-sidebar-rule {
+  border-color: color-mix(in srgb, var(--atlas-bg) 20%, var(--atlas-ink));
+}
+
+.admin-sidebar-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-left: 2px solid transparent;
+  padding: 8px 0 8px 12px;
+  font-family: var(--atlas-font-ui);
+  font-size: 12.5px;
+  color: color-mix(in srgb, var(--atlas-bg) 72%, var(--atlas-ink));
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.admin-sidebar-link:hover {
+  border-left-color: color-mix(in srgb, var(--atlas-bg) 42%, var(--atlas-ink));
+  color: var(--atlas-bg);
+}
+
+.admin-sidebar-link[aria-current="page"] {
+  border-left-color: var(--atlas-gold);
+  color: #fffdf7;
+}

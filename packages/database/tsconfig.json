@@ -1,0 +1,5 @@
+{
+  "extends": "@atlas/config/tsconfig.base.json",
+  "include": ["src", "content", "prisma.config.ts"],
+  "exclude": ["src/generated"]
+}

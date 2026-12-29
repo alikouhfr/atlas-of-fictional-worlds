@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "../../../../packages/ui/src/styles/atlas.css";
+@source "../../../../packages/ui/src";
+
+:root {
+  --atlas-font-display: var(--font-plex-serif), "IBM Plex Serif", Georgia, serif;
+  --atlas-font-editorial: var(--font-plex-serif), "IBM Plex Serif", Georgia, serif;
+}
+
+body {
+  background: var(--atlas-bg);
+}
+
+.studio-shell {
+  min-height: 100vh;
+}
+
+.studio-panel {
+  border: 1px solid var(--atlas-rule);
+  background: var(--atlas-surface);
+}
+
+.studio-sidebar {
+  border-right: 1px solid var(--atlas-rule);
+  background: var(--atlas-surface);
+}
+
+.studio-nav-link {
+  display: block;
+  border-left: 2px solid transparent;
+  padding: 6px 0 6px 12px;
+  font-family: var(--atlas-font-ui);
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--atlas-muted);
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.studio-nav-link:hover {
+  border-left-color: var(--atlas-rule-strong);
+  color: var(--atlas-ink);
+}
+
+.studio-nav-link[aria-current="page"] {
+  border-left-color: var(--atlas-accent);
+  color: var(--atlas-ink);
+}
+
+.studio-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border-bottom: 1px solid var(--atlas-rule);
+  padding: 10px 2px;
+  font-size: 13px;
+  transition: background-color 120ms ease;
+}
+
+.studio-check:hover {
+  background: var(--atlas-surface-alt);
+}
